@@ -61,7 +61,8 @@ class GuildAccessCache {
 	async botGuildIds(fresh = false): Promise<Cached<Set<string>>> {
 		if (this.botGuilds && !fresh && Date.now() - this.botGuilds.at < TtlMs) return this.botGuilds;
 		this.pendingBot ??= getBotGuildIds()
-			.then((ids) => (this.botGuilds = { value: ids, at: Date.now() }))
+			// if discord fails, the last good list is kept and nothing new is cached.
+			.then((ids) => (ids ? (this.botGuilds = { value: ids, at: Date.now() }) : (this.botGuilds ?? { value: new Set<string>(), at: 0 })))
 			.finally(() => (this.pendingBot = null));
 		return this.pendingBot;
 	}

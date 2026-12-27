@@ -29,6 +29,7 @@ export class GuildDashboardService {
 
 			// discord rejected the token: the session is no longer valid.
 			if (!userGuilds) return { ok: false, reason: "unauthorized" };
+			if (!botGuildIds) return { ok: false, reason: "unavailable" };
 
 			const admin = userGuilds.filter(hasAdminAccess);
 			// card numbers: one query for every guild with the bot. if the database

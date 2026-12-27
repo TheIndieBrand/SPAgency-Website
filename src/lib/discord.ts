@@ -1,5 +1,6 @@
 const DiscordApiBase = "https://discord.com/api/v10";
 const AdministratorPermission = 0x8n;
+const GuildPageSize = 200;
 
 export interface DiscordGuild {
 	id: string;
@@ -62,17 +63,26 @@ export async function getCurrentUser(accessToken: string): Promise<DiscordUser |
 	return res.json();
 }
 
-export async function getBotGuildIds(): Promise<Set<string>> {
+// every guild the bot is in. discord returns at most 200 per request, so the
+// list is walked with `after`. null means discord couldn't be asked: that isn't
+// the same as the bot being in no guild.
+export async function getBotGuildIds(): Promise<Set<string> | null> {
 	const botToken = process.env.DISCORD_BOT_TOKEN;
-	if (!botToken) return new Set();
+	if (!botToken) return null;
 
-	const res = await fetch(`${DiscordApiBase}/users/@me/guilds?limit=200`, {
-		headers: { Authorization: `Bot ${botToken}` },
-	});
+	const ids = new Set<string>();
+	let after = "";
+	for (;;) {
+		const res = await fetch(`${DiscordApiBase}/users/@me/guilds?limit=${GuildPageSize}${after && `&after=${after}`}`, {
+			headers: { Authorization: `Bot ${botToken}` },
+		});
+		if (!res.ok) return null;
 
-	if (!res.ok) return new Set();
-	const guilds: { id: string }[] = await res.json();
-	return new Set(guilds.map((g) => g.id));
+		const page: { id: string }[] = await res.json();
+		for (const guild of page) ids.add(guild.id);
+		if (page.length < GuildPageSize) return ids;
+		after = page[page.length - 1].id;
+	}
 }
 
 // the guild's owner, using the bot's token (the user's guild list only says
