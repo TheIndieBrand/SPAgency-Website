@@ -23,6 +23,9 @@ const ambientGlyphs = [
 	{ text: "Δt", x: 60, y: 92, size: 14, tone: "text", peak: 0.13, duration: 8.5, delay: 0.45 },
 	{ text: "π", x: 34, y: 4, size: 16, tone: "text", peak: 0.1, duration: 11.5, delay: 0.6 },
 ];
+
+// "tiempo real." never splits, so "real." can't end up alone on the last line.
+const heroTitle = hero.title.replace(/ (\S+)$/, "\u00a0$1");
 ---
 
 <section id="hero" class="relative mx-auto max-w-[1180px] px-8 pt-24 pb-24">
@@ -47,24 +50,27 @@ const ambientGlyphs = [
 
 	<div id="hero-content" class="grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
 		<div class="text-left">
-			<h1 class="font-display mb-6 text-[46px] leading-[1.12] font-bold tracking-tight lg:text-[52px]">
-				{hero.title}
+			<h1 class="font-display mb-6 text-[clamp(34px,10.8vw,46px)] leading-[1.12] font-bold tracking-tight lg:text-[52px]">
+				<!-- the entrance goes on an inner span: the scene animates and measures the h1 itself. -->
+				<span class="enter block">{heroTitle}</span>
 			</h1>
 
 			<p id="hero-subtitle" class="text-text-dim mb-10 max-w-[520px] text-[17px] leading-relaxed">
-				{hero.subtitle}
+				<span class="enter block" style="--enter-delay:90ms">{hero.subtitle}</span>
 			</p>
 
 			<div id="hero-actions" class="flex flex-wrap items-center gap-3.5">
 				<a
 					href={site.inviteUrl}
-					class="bg-brand hover:bg-brand-hover rounded-[8px] px-[24px] py-3 text-[15px] font-bold text-white transition-colors"
+					class="enter press bg-brand hover:bg-brand-hover rounded-[8px] px-[24px] py-3 text-[15px] font-bold text-white"
+					style="--enter-delay:170ms"
 				>
 					{labels.invite}
 				</a>
 				<a
 					href={site.docsUrl}
-					class="border-border hover:border-brand hover:text-brand rounded-[8px] border px-[24px] py-3 text-[15px] font-bold transition-colors"
+					class="enter press border-border hover:border-brand hover:text-brand rounded-[8px] border px-[24px] py-3 text-[15px] font-bold"
+					style="--enter-delay:230ms"
 				>
 					{labels.docs}
 				</a>

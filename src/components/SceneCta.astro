@@ -86,7 +86,7 @@ const wordClass = (i: number) => {
 			<a
 				href={site.docsUrl}
 				tabindex="-1"
-				class="rounded-[10px] border border-white/15 bg-white/[0.04] px-7 py-4 text-[16px] font-bold text-white/85 backdrop-blur-sm transition-colors hover:border-brand-hover hover:text-white"
+				class="press rounded-[10px] border border-white/15 bg-white/[0.04] px-7 py-4 text-[16px] font-bold text-white/85 backdrop-blur-sm hover:border-brand-hover hover:text-white"
 			>
 				{labels.docs}
 			</a>
@@ -153,36 +153,42 @@ const wordClass = (i: number) => {
 		background-image: linear-gradient(100deg, #8fd0ff 0%, #0093e4 100%);
 	}
 
-	/* primary button: brand gradient, top highlight and a breathing halo. */
+	/* primary button: brand gradient, top highlight and a breathing halo. the
+	   halo is a second shadow whose opacity breathes: animating box-shadow
+	   itself would repaint the button on every frame. */
 	.cta-primary {
 		background: linear-gradient(180deg, #14a0f2 0%, #0079bb 100%);
 		box-shadow:
 			inset 0 1px 0 rgba(255, 255, 255, 0.35),
 			inset 0 -1px 0 rgba(0, 0, 0, 0.2),
-			0 8px 30px -6px rgba(0, 147, 228, 0.65);
+			0 8px 30px -6px rgba(0, 147, 228, 0.55);
+		transition:
+			filter 0.2s ease,
+			scale 0.18s cubic-bezier(0.23, 1, 0.32, 1);
+	}
+	.cta-primary::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		box-shadow: 0 10px 46px -2px rgba(0, 147, 228, 0.95);
+		opacity: 0;
+		pointer-events: none;
 		animation: cta-halo 3.2s ease-in-out infinite;
-		transition: filter 0.2s ease;
 	}
 	.cta-primary:hover {
 		filter: brightness(1.1);
 	}
+	.cta-primary:active {
+		scale: 0.97;
+	}
 	@keyframes cta-halo {
-		0%,
-		100% {
-			box-shadow:
-				inset 0 1px 0 rgba(255, 255, 255, 0.35),
-				inset 0 -1px 0 rgba(0, 0, 0, 0.2),
-				0 8px 30px -6px rgba(0, 147, 228, 0.55);
-		}
 		50% {
-			box-shadow:
-				inset 0 1px 0 rgba(255, 255, 255, 0.35),
-				inset 0 -1px 0 rgba(0, 0, 0, 0.2),
-				0 10px 46px -2px rgba(0, 147, 228, 0.95);
+			opacity: 0.8;
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.cta-primary {
+		.cta-primary::after {
 			animation: none;
 		}
 	}

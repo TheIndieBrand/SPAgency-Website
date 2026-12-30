@@ -10,17 +10,19 @@ const copy = sections.how;
 ---
 
 <section id="how" class="static-only mx-auto scroll-mt-20 max-w-[1180px] px-8 pt-5 pb-[110px]">
-	<div class="mx-auto mb-16 max-w-[560px] text-center">
+	<div data-reveal class="mx-auto mb-16 max-w-[560px] text-center">
 		<div class="text-text-faint mb-3.5 text-[13px] font-bold tracking-[0.08em] uppercase">{copy.eyebrow}</div>
 		<h2 class="font-display text-[38px] font-bold tracking-tight">{copy.title}</h2>
 	</div>
 
-	<div class="relative grid grid-cols-1 gap-8 md:grid-cols-3">
+	<div class="relative grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-8">
 		<div class="border-border absolute top-[23px] right-[16.6%] left-[16.6%] hidden h-px border-t md:block"></div>
 		{
-			steps.map((s) => (
-				<div class="relative text-center">
-					<div class="border-border text-text bg-bg font-display relative z-10 mx-auto mb-5 flex h-[46px] w-[46px] items-center justify-center rounded-full border text-base font-bold">
+			steps.map((s, i) => (
+				<div data-reveal class="relative text-center">
+					<!-- on mobile, a dotted path joins the steps, like in the animated scene. -->
+					{i > 0 && <div class="border-text-faint/50 mx-auto mb-3 h-9 w-0 border-l-2 border-dotted md:hidden" aria-hidden="true" />}
+					<div class="step-dot border-border text-text bg-bg font-display relative z-10 mx-auto mb-5 flex h-[46px] w-[46px] items-center justify-center rounded-full border text-base font-bold">
 						{s.n}
 					</div>
 					<h3 class="mb-2 text-base font-bold">{s.title}</h3>
@@ -30,3 +32,43 @@ const copy = sections.how;
 		}
 	</div>
 </section>
+
+<style>
+	/* each step completes when it comes into view: the ring turns blue and lets
+	   out a wave, the quiet version of the scene's impact. */
+	@media (prefers-reduced-motion: no-preference) {
+		.step-dot {
+			transition:
+				border-color 0.5s ease 0.35s,
+				background-color 0.5s ease 0.35s;
+		}
+
+		:global(.is-in) > .step-dot {
+			border-color: var(--color-brand-hover);
+			background-color: var(--color-brand);
+		}
+
+		.step-dot::after {
+			content: "";
+			position: absolute;
+			inset: -1px;
+			border: 2px solid var(--color-brand-hover);
+			border-radius: inherit;
+			opacity: 0;
+		}
+
+		:global(.is-in) > .step-dot::after {
+			animation: step-wave 0.9s cubic-bezier(0.23, 1, 0.32, 1) 0.45s;
+		}
+	}
+
+	@keyframes step-wave {
+		from {
+			opacity: 0.8;
+		}
+		to {
+			opacity: 0;
+			transform: scale(2.2);
+		}
+	}
+</style>

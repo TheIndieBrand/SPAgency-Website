@@ -9,6 +9,8 @@ import TravelCaptions from "./scene/TravelCaptions.astro";
 import ProjectionLabels from "./scene/ProjectionLabels.astro";
 import OutroLine from "./scene/OutroLine.astro";
 import CommunityCarousel from "./scene/CommunityCarousel.astro";
+import Constellation from "./scene/Constellation.astro";
+import StepsHeading from "./scene/StepsHeading.astro";
 import StepsWorld from "./scene/StepsWorld.astro";
 import OutroStar from "./scene/OutroStar.astro";
 import DiveLayers from "./scene/DiveLayers.astro";
@@ -41,6 +43,7 @@ import SpaceFeatures from "./scene/SpaceFeatures.astro";
 
 <div id="asymptote-scene" class="scene-only pointer-events-none absolute inset-0 z-10 overflow-hidden opacity-0" aria-hidden="true">
 	<SpaceBackdrop />
+	<Constellation />
 	<CartesianPlane />
 	<LimitBlock />
 	<AsymptoteGlyphs />
@@ -60,6 +63,7 @@ import SpaceFeatures from "./scene/SpaceFeatures.astro";
 
 	<OutroLine />
 	<CommunityCarousel />
+	<StepsHeading />
 	<StepsWorld />
 	<OutroStar />
 	<DiveLayers />

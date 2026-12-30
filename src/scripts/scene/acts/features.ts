@@ -10,7 +10,7 @@ const CARDS_SPIN = 90;
 const BLOCK_DROP = 0.2;
 
 export function setupFeatures(r: SceneRefs) {
-	const { moon, spaceFeaturesHeading, spaceFeaturesCards } = r;
+	const { moon, spaceFeaturesHeading, spaceFeaturesCards, spaceCardSlots } = r;
 	// ---- PHASE C: the FEATURES section enters over space ----
 	// the exponential keeps growing on the left.
 	//  1) the centered titles come in;
@@ -19,7 +19,8 @@ export function setupFeatures(r: SceneRefs) {
 	//  4) the moon crosses top to bottom, faint → "we keep rising".
 	const starRot = { v: 0 }; // proxy to rotate the tip's little star
 	gsap.set(spaceFeaturesHeading, { xPercent: -50, y: 26 });
-	gsap.set(spaceFeaturesCards, { xPercent: -50, y: 40 });
+	gsap.set(spaceFeaturesCards, { xPercent: -50 });
+	gsap.set(spaceCardSlots, { opacity: 0, y: 48, scale: 0.96 });
 	// the moon enters from the top-right and descends along a curved
 	// diagonal (X uses a different ease than Y) until it exits bottom-left.
 	gsap.set(moon, {
@@ -40,6 +41,7 @@ export function addFeaturesAct(tl: gsap.core.Timeline, r: SceneRefs, starRot: { 
 		spaceFeaturesHeading,
 		spaceFeaturesSub,
 		spaceFeaturesCards,
+		spaceCardSlots,
 	} = r;
 	tl
 		// 1) titles
@@ -48,8 +50,12 @@ export function addFeaturesAct(tl: gsap.core.Timeline, r: SceneRefs, starRot: { 
 		// 2) the subtitle leaves and the title rises to make room
 		.to(spaceFeaturesSub, { opacity: 0, duration: 0.8, ease: "power1.in" }, SC + 3.6)
 		.to(spaceFeaturesHeading, { y: -130, duration: 1.3, ease: "power2.inOut" }, SC + 3.8)
-		// 3) the cards come in (the gentle float is done by each card's css)
-		.to(spaceFeaturesCards, { opacity: 1, y: 0, duration: 1.1, ease: "power2.out" }, SC + 4.3)
+		// 3) the cards come in one after another (the gentle float is done by
+		//    each card's css). they react to the mouse only while they're
+		//    readable: before and after, they'd block what's under them.
+		.to(spaceCardSlots, { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: "power2.out", stagger: 0.12 }, SC + 4.1)
+		.set(spaceFeaturesCards, { pointerEvents: "auto" }, SC + 4.8)
+		.set(spaceFeaturesCards, { pointerEvents: "none" }, SC + C_DUR)
 		// 4) the moon crosses along a curved diagonal, very faint (distant) →
 		//    sense of continued rising. Y descends at a constant,
 		//    scroll-locked pace while X drifts with a different ease, so

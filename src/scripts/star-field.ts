@@ -20,6 +20,13 @@ const StarsPerTile = 77;
 const TwinklePeriod = 3.6; // s
 const TwinkleDepth = 0.65; // the flicker takes opacity down to 35% of its base
 
+// shooting stars: one every few seconds, in real time, high on the
+// screen and falling outward, so they never cross the centered headings.
+const MeteorEvery = 6.5; // s
+const MeteorDur = 0.9; // s
+const MeteorTail = 150; // px
+const MeteorTravel = 420; // px
+
 interface Star {
 	x: number;
 	y: number;
@@ -51,6 +58,38 @@ function makeTile(): Star[] {
 		phase: rand() * Math.PI * 2,
 		twinkle: i % 3 === 0,
 	}));
+}
+
+interface Sky {
+	ctx: CanvasRenderingContext2D;
+	width: number;
+	height: number;
+}
+
+// draws the shooting star that corresponds to this moment, if any. where it
+// falls depends only on its turn number, so there's no state to keep.
+function drawMeteor({ ctx, width, height }: Sky, time: number, opacity: number) {
+	const turn = Math.floor(time / MeteorEvery);
+	const progress = (time - turn * MeteorEvery) / MeteorDur;
+	if (progress >= 1) return;
+	const rand = mulberry32(turn);
+	const dir = rand() < 0.5 ? -1 : 1;
+	const angle = 0.35 + rand() * 0.35;
+	const eased = 1 - (1 - progress) ** 2;
+	const dx = Math.cos(angle) * dir;
+	const dy = Math.sin(angle);
+	const x = width * (0.5 + dir * (0.24 + rand() * 0.16)) + dx * MeteorTravel * eased;
+	const y = height * (0.05 + rand() * 0.2) + dy * MeteorTravel * eased;
+	const tail = ctx.createLinearGradient(x, y, x - dx * MeteorTail, y - dy * MeteorTail);
+	tail.addColorStop(0, "rgba(220,240,255,0.9)");
+	tail.addColorStop(1, "rgba(120,190,255,0)");
+	ctx.globalAlpha = Math.sin(Math.PI * progress) * opacity;
+	ctx.strokeStyle = tail;
+	ctx.lineWidth = 1.4;
+	ctx.beginPath();
+	ctx.moveTo(x, y);
+	ctx.lineTo(x - dx * MeteorTail, y - dy * MeteorTail);
+	ctx.stroke();
 }
 
 export function createStarField(canvas: HTMLCanvasElement, controller: HTMLElement) {
@@ -120,6 +159,7 @@ export function createStarField(canvas: HTMLCanvasElement, controller: HTMLEleme
 				}
 			}
 		}
+		drawMeteor({ ctx, width: cssW, height: cssH }, time, opacity);
 		ctx.globalAlpha = 1;
 	};
 	gsap.ticker.add(draw);

@@ -77,6 +77,14 @@ function collectRefs() {
 	const travelCaption1 = document.getElementById("travel-caption-1");
 	const travelCaption2 = document.getElementById("travel-caption-2");
 	const asymptoteGlyphs = document.querySelectorAll<HTMLElement>(".asymptote-glyph");
+	const spaceCardSlots = document.querySelectorAll<HTMLElement>(".space-card-slot");
+	const heroCue = document.getElementById("hero-cue");
+	const statsGrid = document.getElementById("stats-grid");
+	const burstWave = document.getElementById("burst-wave");
+	const constellation = document.getElementById("constellation");
+	const stepsHeading = document.getElementById("steps-heading");
+	const latencyFill = document.getElementById("latency-fill");
+	const constellationLines = document.querySelectorAll<SVGPathElement>("#constellation path");
 	const burstDots = document.querySelectorAll<HTMLElement>(".limit-burst-dot");
 
 	const hasAllPieces = Boolean(
@@ -141,7 +149,13 @@ function collectRefs() {
 			curveProjYLabel &&
 			asymptoteGlyphLayer &&
 			travelCaption1 &&
-			travelCaption2,
+			travelCaption2 &&
+			heroCue &&
+			statsGrid &&
+			burstWave &&
+			constellation &&
+			stepsHeading &&
+			latencyFill,
 	);
 
 	return {
@@ -213,6 +227,14 @@ function collectRefs() {
 		travelCaption2,
 		asymptoteGlyphs,
 		burstDots,
+		spaceCardSlots,
+		constellationLines,
+		heroCue,
+		statsGrid,
+		burstWave,
+		constellation,
+		stepsHeading,
+		latencyFill,
 		hasAllPieces,
 	};
 }

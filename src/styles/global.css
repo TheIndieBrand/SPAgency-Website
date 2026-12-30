@@ -56,6 +56,35 @@
   display: none;
 }
 
+/* Entradas de la portada: `.enter` al cargar (hero) y `[data-reveal]` al hacer scroll
+   en la versión simple (ver scripts/reveal.ts). Usan `translate`/`scale` y no
+   `transform`, para no pisar lo que anima GSAP. Sin JS o con reduced-motion todo
+   queda visible desde el principio. */
+@keyframes enter-rise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    animation: enter-rise 0.8s cubic-bezier(0.23, 1, 0.32, 1) backwards;
+    animation-delay: var(--enter-delay, 0ms);
+  }
+
+  :root[data-reveal-ready] [data-reveal]:not(.is-in) {
+    opacity: 0;
+    translate: 0 20px;
+  }
+
+  [data-reveal].is-in {
+    transition:
+      opacity 0.6s cubic-bezier(0.23, 1, 0.32, 1) var(--reveal-delay, 0ms),
+      translate 0.6s cubic-bezier(0.23, 1, 0.32, 1) var(--reveal-delay, 0ms);
+  }
+}
+
 @keyframes status-pulse {
   0%,
   100% {
@@ -168,6 +197,39 @@
    the marquee never actually paused on hover. Layering them puts these back
    on equal footing, where the higher-specificity hover rule wins normally. */
 @layer utilities {
+  /* pulsación de botones y tarjetas: se hunden un poco al apretar. */
+  .press {
+    transition-property: color, background-color, border-color, scale;
+    transition-duration: 180ms;
+    transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .press:active {
+    scale: 0.97;
+  }
+
+  /* tarjeta con un foco azul que sigue al puntero (ver scripts/card-glow.ts). */
+  .glow-card {
+    position: relative;
+  }
+
+  .glow-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(260px circle at var(--glow-x, 50%) var(--glow-y, 0%), rgb(0 147 228 / 0.16), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .glow-card:hover::before {
+      opacity: 1;
+    }
+  }
+
   .animate-status-pulse {
     animation: status-pulse 1.8s ease-in-out infinite;
   }
@@ -238,6 +300,11 @@
   .animate-glyph-float,
   .animate-glyph-appear {
     animation: none;
+  }
+
+  /* sin su ciclo se quedaban a plena opacidad, y alguno encima del titular. */
+  .animate-glyph-appear {
+    opacity: var(--glyph-peak, 0.16);
   }
 }
 

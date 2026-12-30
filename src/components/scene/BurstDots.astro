@@ -10,6 +10,8 @@ const burstDots = Array.from({ length: 26 }, (_, i) => ({
 <!-- burst particles for the ∞ (climax). the script places them over
      the ∞ and fires them toward the edges; they start invisible. -->
 <div id="limit-burst" class="pointer-events-none fixed inset-0" aria-hidden="true">
+	<!-- shockwave: a soft ring that opens from the ∞ at the same instant. -->
+	<span id="burst-wave" class="absolute h-[200px] w-[200px] rounded-full opacity-0" style="background: radial-gradient(circle closest-side, transparent 88%, rgba(0,147,228,0.4) 95%, rgba(190,225,255,0.45) 97.5%, transparent 100%)"></span>
 	{
 		burstDots.map((d) => (
 			<span

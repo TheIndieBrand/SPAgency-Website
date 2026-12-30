@@ -14,6 +14,7 @@ export function addBurstAct(tl: gsap.core.Timeline, r: SceneRefs, m: Measurement
 		limitArrow,
 		limitInfinityShake,
 		burstDots,
+		burstWave,
 	} = r;
 	const {
 		raidsTarget,
@@ -71,6 +72,12 @@ export function addBurstAct(tl: gsap.core.Timeline, r: SceneRefs, m: Measurement
 
 	// 1. the ∞ disappears in an instant.
 	tl.to(limitInfinityShake, { opacity: 0, duration: 0.12, ease: "none" }, BURST_POS);
+
+	//    …and its shockwave opens as a ring until it leaves the screen.
+	gsap.set(burstWave, { left: infCenterX, top: infCenterY, xPercent: -50, yPercent: -50 });
+	tl.fromTo(burstWave, { scale: 0.1 }, { scale: burstReach / 100, duration: 1.5, ease: "power2.out", immediateRender: false }, BURST_POS)
+		.to(burstWave, { opacity: 0.8, duration: 0.1, ease: "none" }, BURST_POS)
+		.to(burstWave, { opacity: 0, duration: 1.2, ease: "power1.out" }, BURST_POS + 0.2);
 
 	// 2. particles shoot out from their origin (∞ / radar / limit). the
 	//    ones from the ∞ fly far and fast (crossing the edge); the ones

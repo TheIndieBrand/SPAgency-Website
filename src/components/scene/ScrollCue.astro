@@ -1,0 +1,43 @@
+---
+// scroll hint at the bottom of the first screen: this page has no scrollbar, so
+// nothing else says the scene goes on. written as a limit, like the act that
+// follows. the script fades it out as soon as there's scroll (acts/hero-stats.ts).
+---
+
+<div id="hero-cue" class="scene-only pointer-events-none absolute bottom-[104px] left-1/2 -translate-x-1/2" aria-hidden="true">
+	<div class="enter text-text-faint flex items-center gap-2.5 font-mono text-[13px]" style="--enter-delay:900ms">
+		<span>scroll</span>
+		<span class="cue-track relative block h-px w-14 overflow-hidden"></span>
+		<span class="text-brand-hover text-[19px] leading-none">&#8734;</span>
+	</div>
+</div>
+
+<style>
+	/* short windows: it would land on top of the hero's buttons. */
+	@media (max-height: 700px) {
+		#hero-cue {
+			display: none;
+		}
+	}
+
+	.cue-track {
+		background: var(--color-border);
+	}
+
+	.cue-track::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(to right, transparent, var(--color-brand-hover));
+		animation: cue-run 2.2s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+	}
+
+	@keyframes cue-run {
+		from {
+			transform: translateX(-100%);
+		}
+		to {
+			transform: translateX(100%);
+		}
+	}
+</style>

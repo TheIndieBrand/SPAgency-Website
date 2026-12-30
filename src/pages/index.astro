@@ -7,6 +7,7 @@ import Hero from "../components/Hero.astro";
 import Stats from "../components/Stats.astro";
 import AsymptoteScene from "../components/AsymptoteScene.astro";
 import SceneCta from "../components/SceneCta.astro";
+import ScrollCue from "../components/scene/ScrollCue.astro";
 import Features from "../components/Features.astro";
 import HowItWorks from "../components/HowItWorks.astro";
 import Testimonials from "../components/Testimonials.astro";
@@ -46,7 +47,9 @@ const structuredData = {
 		}
 	</script>
 
-	<div class="relative">
+	<!-- los grises pequeños (etiquetas, roles) se aclaran solo en la portada: así pasan
+	     de 4.5:1 sin tocar el resto de páginas, que usan el mismo token. -->
+	<div class="relative [--color-text-faint:#8f8f8f]">
 		<Navbar />
 
 		<!-- Hero + stats son comunes a las dos versiones; el resto de la escena
@@ -56,6 +59,7 @@ const structuredData = {
 			<Stats />
 			<AsymptoteScene />
 			<SceneCta />
+			<ScrollCue />
 		</div>
 
 		<!-- Versión simple (static-only: se oculta con la escena). Tiene el mismo
@@ -88,6 +92,12 @@ const structuredData = {
 </style>
 
 <script>
+	import { bindCardGlow } from "../scripts/card-glow";
+	import { revealOnScroll } from "../scripts/reveal";
+
+	bindCardGlow();
+	revealOnScroll();
+
 	// the version (scene or simple) is decided on load. if the threshold is
 	// crossed afterward (rotating a tablet, resizing the window, toggling the
 	// system's reduced-motion setting), the page reloads to show the right

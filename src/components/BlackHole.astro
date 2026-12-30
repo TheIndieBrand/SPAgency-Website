@@ -438,6 +438,14 @@ const { size = 480, controls = false } = Astro.props;
 		);
 		io.observe(canvas);
 
+		// if the gpu drops the context, the browser paints the canvas as a big
+		// white square: it's hidden, and the css glow stays in its place.
+		canvas.addEventListener("webglcontextlost", () => {
+			io.disconnect();
+			stop();
+			canvas.style.visibility = "hidden";
+		});
+
 		requestAnimationFrame(draw); // always draw the first frame
 	}
 

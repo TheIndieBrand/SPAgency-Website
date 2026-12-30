@@ -13,6 +13,7 @@ export function addLimitAct(tl: gsap.core.Timeline, r: SceneRefs, m: Measurement
 		raidsLabel,
 		raidsCell,
 		statCells,
+		statsGrid,
 		asymptoteScene,
 		limitBlock,
 		limitX,
@@ -92,7 +93,7 @@ export function addLimitAct(tl: gsap.core.Timeline, r: SceneRefs, m: Measurement
 		whiteSpace: "nowrap",
 		fontFamily: "var(--font-display)",
 		fontWeight: 400,
-		color: "#6e6e6e", // = --color-text-faint (explicit starting point for GSAP)
+		color: "#8f8f8f", // = --color-text-faint on the home page, see index.astro (explicit starting point for GSAP)
 		lineHeight: "1",
 	};
 	const detachPieces = () => {
@@ -179,11 +180,17 @@ export function addLimitAct(tl: gsap.core.Timeline, r: SceneRefs, m: Measurement
 	//     fade-out is handled by the whole section's fade (right below),
 	//     which also takes the grid's frame with it.
 	if (statCells.length) {
+		// the frame stops clipping and dissolves: the cells fall loose instead
+		// of being cut off by its bottom edge.
+		tl.set(statsGrid, { overflow: "visible" }, 4.2)
+			.set(statCells, { borderRadius: 14 }, 4.2)
+			.to(statsGrid, { backgroundColor: "rgba(35,35,35,0)", borderColor: "rgba(35,35,35,0)", duration: 0.5, ease: "none" }, 4.2);
 		tl.to(
 			statCells,
 			{
 				x: (i: number) => [-115, -45, 55, 120][i] ?? 0,
 				y: (i: number) => [90, 108, 82, 96][i] ?? 90,
+				rotation: (i: number) => [-5, 3, -3, 6][i] ?? 0,
 				duration: 2.6,
 				ease: "power1.in",
 				stagger: 0.16,

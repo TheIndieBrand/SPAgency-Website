@@ -5,6 +5,7 @@ import type { Measurements } from "../prepare";
 export function addHeroStatsAct(tl: gsap.core.Timeline, r: SceneRefs, m: Measurements) {
 	const {
 		navbar,
+		heroCue,
 		heroTitle,
 		heroSubtitle,
 		heroActions,
@@ -23,10 +24,14 @@ export function addHeroStatsAct(tl: gsap.core.Timeline, r: SceneRefs, m: Measure
 		1.2,
 	);
 
+	// the scroll cue has done its job as soon as there is scroll.
+	tl.to(heroCue, { opacity: 0, y: 14, duration: 0.6, ease: "power1.out" }, 0);
+
 	// the subtitle and buttons fade out gradually (spanning a good chunk of
 	// the scroll, not an abrupt cut) — by the end only the title, the
-	// background math letters, and the radar remain.
-	tl.to([heroSubtitle, heroActions], { opacity: 0, y: -16, duration: 2.2, ease: "power1.inOut" }, 0)
+	// background math letters, and the radar remain. they sink along with the
+	// title (below), which would otherwise land on top of the fading subtitle.
+	tl.to([heroSubtitle, heroActions], { opacity: 0, y: 40, duration: 2.2, ease: "power1.inOut" }, 0)
 		// the title drops down a bit (instead of rising flush with the
 		// radar) so it stays better centered in the space the
 		// subtitle/buttons leave as they fade, rather than sitting stuck to

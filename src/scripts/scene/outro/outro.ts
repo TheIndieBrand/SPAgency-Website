@@ -275,6 +275,8 @@ export function createOutro(r: SceneRefs) {
 		if (communityAction) {
 			const actionLive = Number(gsap.getProperty(community, "opacity")) > 0.5;
 			communityAction.style.pointerEvents = actionLive ? "auto" : "none";
+			// the cards too, so they react to the mouse while they go by.
+			communityTrack!.style.pointerEvents = actionLive ? "auto" : "none";
 			communityAction.tabIndex = actionLive ? 0 : -1;
 		}
 

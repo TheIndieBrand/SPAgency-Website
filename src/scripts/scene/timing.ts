@@ -10,7 +10,8 @@ export const TL_VIEWPORTS_BASE = 12.6;
 
 export const BURST_POS = 10.0;
 
-export const TRAVEL_START = BURST_POS + 2;
+// the travel starts while the plane is still opening, so the grid is never left empty.
+export const TRAVEL_START = BURST_POS + 1.4;
 export const AB_DUR = 14; // duration (timeline units) of the phase a+b stretch
 export const C_DUR = 12.5; // phase c: the curve draws up to here; then it freezes and EVERYTHING rotates
 
@@ -63,7 +64,7 @@ export const BLACKHOLE_DEFAULT_YAW = 2.94;
 //                      · MAIN TURN (L+11.4 … L+16.4): the remaining ~81°,
 //                        once the black hole is already gone. more
 //                        concentrated (5 units) than a single turn, so it reads more clearly.
-//   L+14             the community heading appears
+//   L+16           the community heading appears (once the line has swept past its spot)
 //   L+16.4 …         the 9 testimonials rise, centered; each grows a bit as
 //                    it passes the screen's center, and the last one settles centered
 //   L+25.6           the last card reaches center (ALWAYS at this moment:
@@ -71,6 +72,7 @@ export const BLACKHOLE_DEFAULT_YAW = 2.94;
 //   L+25.75 … L+26.1  the heading and cards fade out (fast and linear: the
 //                    last one is read for a moment and leaves)
 //   L+26.1 … L+27.7  the asymptote moves to the screen's center
+//   L+26.8 … L+30.3  the steps heading, left of the axis, until the first contact
 //   L+27.7 …         STILL DESCENDING: the camera no longer stops. the steps
 //                    rise from below along the axis and the tip touches them
 //                    at L+30.4 / L+34 / L+37.6 (steps-act.ts); after each
@@ -97,7 +99,7 @@ export const OUTRO_TURN_START = LINE_CENTER_AT + 7; // the prelude starts
 export const OUTRO_TURN_MAIN_START = LINE_CENTER_AT + 11.4; // the main turn starts
 export const OUTRO_TURN_END = LINE_CENTER_AT + 16.4;
 export const OUTRO_TURN_PRELUDE_DEG = 9;
-export const COMMUNITY_HEADING_AT = LINE_CENTER_AT + 14;
+export const COMMUNITY_HEADING_AT = LINE_CENTER_AT + 16;
 // finale: with the last card already centered (from ~L+25.6 on) the camera
 // brakes to a stop, the heading and cards fade out to make way for the next
 // section, and once they're gone the asymptote moves to the screen's center
@@ -114,6 +116,10 @@ export const COMMUNITY_FADE_AT = OUTRO_CARDS_REST_AT + COMMUNITY_HOLD;
 export const COMMUNITY_FADE_DUR = 0.35;
 export const OUTRO_SETTLE_AT = COMMUNITY_FADE_AT + COMMUNITY_FADE_DUR;
 export const OUTRO_SETTLE_DUR = 1.6;
+// "configurado en tres pasos": comes in while the asymptote recenters and
+// leaves right before the first contact, and before step 2 needs that same side.
+export const StepsHeadingAt = LINE_CENTER_AT + 26.8;
+export const StepsHeadingOutAt = LINE_CENTER_AT + 29.7;
 export const OUTRO_TIP_CENTER_X = 0.5; // where the tip ends up (fractions of w and h)
 export const OUTRO_TIP_CENTER_Y = 0.5;
 export const OUTRO_TIP_FINAL_X = 0.75; // fractions of w and h where the tip settles

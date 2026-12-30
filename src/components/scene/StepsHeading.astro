@@ -1,0 +1,11 @@
+---
+import { sections } from "../../lib/home-content";
+---
+
+<!-- heading of the steps act: fills the gap while the asymptote moves to the
+     center. it sits left of the axis, aligned like the texts of the steps, and
+     leaves before step 2 takes that side (see StepsHeadingAt in timing.ts). -->
+<div id="steps-heading" class="pointer-events-none fixed top-[38vh] right-[calc(50%+62px)] w-[min(420px,40vw)] text-right opacity-0" aria-hidden="true">
+	<div class="text-text-faint mb-3.5 text-[13px] font-bold tracking-[0.08em] uppercase">{sections.how.eyebrow}</div>
+	<h2 class="font-display text-text text-[38px] leading-[1.12] font-bold text-balance tracking-tight">{sections.how.title}</h2>
+</div>

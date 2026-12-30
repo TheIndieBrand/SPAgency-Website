@@ -7,14 +7,14 @@ import { site } from "../lib/site";
 ---
 
 <section id="cta-static" class="static-only mx-auto max-w-[1180px] px-8 pb-[110px]">
-	<div class="border-border bg-bg-soft rounded-xl border px-10 py-16 text-center">
+	<div data-reveal class="border-border bg-bg-soft rounded-xl border px-6 sm:px-10 py-16 text-center">
 		<h2 class="font-display mb-3.5 text-[34px] font-bold tracking-tight">
 			{cta.title}
 		</h2>
 		<p class="text-text-dim mb-8 text-base">{cta.subtitle}</p>
 		<a
 			href={site.inviteUrl}
-			class="bg-brand hover:bg-brand-hover inline-block rounded-[8px] px-[30px] py-[15px] text-[15px] font-bold text-white transition-colors"
+			class="press bg-brand hover:bg-brand-hover inline-block rounded-[8px] px-[26px] py-[15px] text-[15px] font-bold whitespace-nowrap text-white sm:px-[30px]"
 		>
 			{labels.inviteFree}
 		</a>

@@ -10,7 +10,7 @@ import { navLinks, site } from "../lib/site";
 			<span class="font-display text-lg font-bold tracking-tight whitespace-nowrap max-[419px]:hidden">{site.name}</span>
 		</a>
 
-		<nav class="hidden items-center gap-6 lg:flex xl:gap-8">
+		<nav class="hidden items-center gap-5 lg:flex xl:gap-8">
 			{
 				navLinks.map((link) => (
 					<a href={link.href} class="text-text-dim hover:text-brand inline-flex items-center gap-1.5 text-sm font-semibold transition-colors">
@@ -24,7 +24,7 @@ import { navLinks, site } from "../lib/site";
 		<div class="flex items-center gap-2 sm:gap-3">
 			<a
 				href={site.inviteUrl}
-				class="bg-brand hover:bg-brand-hover inline-flex items-center rounded-lg px-3 py-[9px] text-sm font-bold whitespace-nowrap text-white transition-colors sm:px-[18px]"
+				class="press bg-brand hover:bg-brand-hover inline-flex items-center rounded-lg px-3 py-[9px] text-sm font-bold whitespace-nowrap text-white sm:px-[18px]"
 			>
 				{labels.invite}
 			</a>
@@ -58,22 +58,31 @@ import { navLinks, site } from "../lib/site";
 
 			<!-- account (always at the very right). public pages are rendered with
 			     no session, so the state is resolved by the script below via
-			     /api/me: until then a neutral circle shows, and if a session was
-			     already seen in this tab it's painted instantly. with a session:
-			     avatar → panel with the name and "log out". with no session: a
-			     "+" that goes to log in. -->
+			     /api/me: until then a pill the size of the login button shows (so
+			     nothing shifts), and if a session was already seen in this tab it's
+			     painted instantly. with a session: avatar → panel with the name and
+			     "log out". with no session: the log in button. its text adapts to the
+			     room left: only the icon under 360px, "Entrar" and, from xl, "Iniciar sesión". -->
 			<div id="nav-account" class="relative">
-				<span id="nav-skeleton" class="border-border-soft bg-bg-soft animate-status-pulse block h-9 w-9 rounded-full border" aria-hidden="true"></span>
+				<span id="nav-skeleton" class="border-border-soft bg-bg-soft animate-status-pulse block rounded-lg border" aria-hidden="true">
+					<span class="invisible flex h-9 items-center gap-2 px-2.5 text-sm font-bold whitespace-nowrap sm:px-3.5">
+						<i class="bi bi-box-arrow-in-right text-base lg:max-xl:hidden"></i>
+						<span class="max-[359px]:hidden xl:hidden">Entrar</span>
+						<span class="hidden xl:inline">Iniciar sesión</span>
+					</span>
+				</span>
 
 				<a
 					id="nav-login"
 					href="/auth/discord/login"
 					hidden
 					title="Iniciar sesión con Discord"
-					aria-label="Iniciar sesión con Discord"
-					class="border-border text-text-dim hover:border-brand hover:text-brand flex h-9 w-9 items-center justify-center rounded-full border border-dashed text-base transition-colors"
+					aria-label="Entrar: iniciar sesión con Discord"
+					class="group press border-border bg-bg-soft text-text hover:border-brand hover:text-brand-hover flex h-[38px] items-center gap-2 rounded-lg border px-2.5 text-sm font-bold whitespace-nowrap sm:px-3.5"
 				>
-					<i class="bi bi-plus-lg" aria-hidden="true"></i>
+					<i class="bi bi-box-arrow-in-right text-base transition-transform duration-200 group-hover:translate-x-0.5 lg:max-xl:hidden" aria-hidden="true"></i>
+					<span class="max-[359px]:hidden xl:hidden">Entrar</span>
+					<span class="hidden xl:inline">Iniciar sesión</span>
 				</a>
 
 				<button

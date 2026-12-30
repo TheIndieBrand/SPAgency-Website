@@ -2,7 +2,7 @@
 import { gsap } from "gsap";
 import type { SceneRefs } from "../dom";
 import type { Measurements } from "../prepare";
-import { TRAVEL_START, AB_DUR, C_DUR } from "../timing";
+import { TRAVEL_START, AB_DUR, C_DUR, SC } from "../timing";
 
 export function addTravelAct(tl: gsap.core.Timeline, r: SceneRefs, m: Measurements) {
 	const {
@@ -23,6 +23,9 @@ export function addTravelAct(tl: gsap.core.Timeline, r: SceneRefs, m: Measuremen
 		asymptoteGlyphLayer,
 		travelCaption1,
 		travelCaption2,
+		latencyFill,
+		constellation,
+		constellationLines,
 	} = r;
 	const { curveLength } = m;
 	// 5. THE TRAVEL. the curve/function draws at a CONSTANT PACE (ease
@@ -177,10 +180,12 @@ export function addTravelAct(tl: gsap.core.Timeline, r: SceneRefs, m: Measuremen
 	// estudiada al milisegundo"), with a slight slide. opaque gray
 	// background (in the markup) so the grid doesn't show through behind them.
 	gsap.set([travelCaption1, travelCaption2], { y: 14, opacity: 0 });
-	tl.to(travelCaption1, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, TRAVEL_START + 1)
+	tl.to(travelCaption1, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, TRAVEL_START + 0.5)
 		.to(travelCaption1, { opacity: 0, y: -14, duration: 0.7, ease: "power1.in" }, TRAVEL_START + 5)
 		.to(travelCaption2, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, TRAVEL_START + 5.6)
-		.to(travelCaption2, { opacity: 0, y: -14, duration: 0.9, ease: "power1.in" }, TRAVEL_START + 9.6);
+		.to(travelCaption2, { opacity: 0, y: -14, duration: 0.9, ease: "power1.in" }, TRAVEL_START + 9.6)
+		// the ruler fills while its caption is read.
+		.fromTo(latencyFill, { scaleX: 0 }, { scaleX: 1, duration: 3.4, ease: "none" }, TRAVEL_START + 6);
 
 	// ---- JUMP INTO SPACE (travel's phase B: the curve shoots up vertical) ----
 	// the plane and the letters fade out, the gray background turns black,
@@ -195,4 +200,12 @@ export function addTravelAct(tl: gsap.core.Timeline, r: SceneRefs, m: Measuremen
 		.to(spaceStars, { opacity: 1, duration: 2.4, ease: "power1.out" }, PHASE_B_START + 0.5)
 		.to(curveHeadDot, { opacity: 0, duration: 0.6, ease: "power1.in" }, PHASE_B_START + 0.6)
 		.to(curveHeadStar, { opacity: 0.85, duration: 0.7, ease: "power1.out" }, PHASE_B_START + 0.6);
+
+	// a wink on the way up: a shield-shaped constellation (scutum, "shield",
+	// is a real one) gets drawn line by line, and sinks as we keep rising.
+	gsap.set(constellationLines, { strokeDasharray: 1, strokeDashoffset: 1 });
+	tl.to(constellation, { opacity: 1, duration: 0.8, ease: "power1.out" }, PHASE_B_START + 1.2)
+		.to(constellationLines, { strokeDashoffset: 0, duration: 1.8, ease: "power1.inOut", stagger: 0.3 }, PHASE_B_START + 1.5)
+		.fromTo(constellation, { y: () => window.innerHeight * -0.06 }, { y: () => window.innerHeight * 0.14, duration: 6.4, ease: "none" }, PHASE_B_START + 1.2)
+		.to(constellation, { opacity: 0, duration: 1.2, ease: "power1.in" }, SC + 2.4);
 }

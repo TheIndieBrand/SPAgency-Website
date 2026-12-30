@@ -133,7 +133,7 @@ export function prepareScene(r: SceneRefs) {
 	// tone and the "x" in italic serif, matching the limit's original "x".
 	const raidsEqx = document.createElement("span");
 	raidsEqx.setAttribute("aria-hidden", "true");
-	raidsEqx.style.cssText = "display:none;opacity:0;white-space:pre;font-weight:400;color:#6e6e6e;";
+	raidsEqx.style.cssText = "display:none;opacity:0;white-space:pre;font-weight:400;color:#8f8f8f;";
 	raidsEqx.textContent = "  =  ";
 	const raidsEqxVar = document.createElement("span");
 	raidsEqxVar.textContent = "x";

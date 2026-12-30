@@ -13,6 +13,8 @@ import {
 	COMMUNITY_HEADING_AT,
 	COMMUNITY_FADE_AT,
 	COMMUNITY_FADE_DUR,
+	StepsHeadingAt,
+	StepsHeadingOutAt,
 	DIVE_START,
 	DIVE_DUR,
 } from "../timing";
@@ -33,7 +35,7 @@ export function setupBlackhole(r: SceneRefs) {
 }
 
 export function addFinaleAct(tl: gsap.core.Timeline, r: SceneRefs, outro: Outro) {
-	const { community, outroBlackholeCanvas } = r;
+	const { community, outroBlackholeCanvas, stepsHeading } = r;
 	const { clock: outroClock, render: renderOutro } = outro;
 	const blackholeOrbit = { yaw: BLACKHOLE_DEFAULT_YAW };
 
@@ -130,5 +132,9 @@ export function addFinaleAct(tl: gsap.core.Timeline, r: SceneRefs, outro: Outro)
 		//    the next section; afterward the asymptote settles in the
 		//    center (see settle in renderOutro) and the camera, already
 		//    braked, leaves a still shot.
-		.to(community, { opacity: 0, duration: COMMUNITY_FADE_DUR, ease: "none" }, COMMUNITY_FADE_AT);
+		.to(community, { opacity: 0, duration: COMMUNITY_FADE_DUR, ease: "none" }, COMMUNITY_FADE_AT)
+		// 10) the steps get their heading while the asymptote settles in the
+		//     center; it leaves as the first step takes over.
+		.fromTo(stepsHeading, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out", immediateRender: false }, StepsHeadingAt)
+		.to(stepsHeading, { opacity: 0, y: -26, duration: 0.6, ease: "power1.in" }, StepsHeadingOutAt);
 }
